@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Inspect QNX 8.0 mkifs startup order, explicit waits and buildfile changes locally.">
+  <title>QNX BootGraph — Startup script inspector</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="bootgraph.js" defer></script>
+  <script src="examples.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header>
+    <a class="brand" href="index.html"><span class="mark" aria-hidden="true">B<span>↗</span></span><span>QNX <strong>BootGraph</strong><small>STARTUP SCRIPT INSPECTOR</small></span></a>
+    <div class="header-note"><span class="dot"></span> Local analysis <span class="version">QNX 8.0 · Linux host tool</span></div>
+  </header>
+  <main>
+    <div class="intro"><div><p class="eyebrow">FROM BUILDFILE TO A CLEARER REVIEW</p><h1>Follow every launch. Inspect every wait.</h1><p>Trace <code>mkifs</code> startup scripts back to their source, then review what changed.</p></div><button id="help-button" class="quiet">Syntax &amp; limits ↗</button></div>
+    <section class="toolbar" aria-label="Buildfile inputs">
+      <div class="input-actions"><label class="button primary">Open buildfile<input id="file-input" type="file" accept=".build,.bld,.txt,text/plain"></label><button id="load-example">Load example</button></div>
+      <span id="file-name" class="file-name">No file loaded</span>
+      <button id="load-revision" disabled>Compare example revision</button>
+      <label class="button" id="compare-label" aria-disabled="true">Import comparison<input id="comparison-input" type="file" accept=".build,.bld,.txt,text/plain" disabled></label>
+    </section>
+    <div class="meta-row"><p id="status" role="status">Open a buildfile or load the original demonstration input.</p><span id="coverage">OFFLINE · NO UPLOADS</span></div>
+    <section id="metrics" class="metrics" aria-label="Analysis summary">
+      <div><strong id="script-count">—</strong><span>script blocks</span></div><div><strong id="command-count">—</strong><span>commands</span></div><div><strong id="background-count">—</strong><span>background launches</span></div><div><strong id="wait-count">—</strong><span>explicit wait points</span></div>
+    </section>
+    <nav class="tabs" aria-label="Analysis views"><button id="trace-tab" aria-pressed="true">Startup trace</button><button id="diff-tab" aria-pressed="false" disabled>Version diff <span id="diff-count"></span></button><button id="report-tab" aria-pressed="false" disabled>Analysis report</button><span class="legend"><i></i> Order in source · not elapsed time</span></nav>
+    <section id="trace-panel" class="workspace">
+      <div class="trace-pane"><div class="pane-heading"><h2>Script sequence</h2><button id="waits-only" class="small" aria-pressed="false" disabled>Wait points only</button></div><div id="trace-list" class="scroll-pane"><div class="empty"><span class="empty-icon">↳</span><h3>Start with a buildfile</h3><p>See commands, background launches and explicit waits.<br>Click any row to locate its original source.</p><button id="empty-example" class="primary">Explore the example →</button><small>Original demo input · not a bootable BSP</small></div></div></div>
+      <div class="source-pane"><div class="pane-heading"><h2 id="source-title">Source</h2><span id="source-location">Select a statement</span></div><div id="node-detail" class="detail">Waits describe a pathname check and a configured maximum, not measured boot time.</div><div id="source-code" class="source-code" tabindex="0" aria-label="Buildfile source">Your source stays in this browser tab.</div></div>
+    </section>
+    <section id="diff-panel" hidden><div class="pane-heading"><h2 id="diff-title">Version comparison</h2><span id="diff-summary"></span></div><p class="hint">Changes include effective explicit modifiers and script environment. Edits and moves appear as removed + added. Click a source link to inspect either version.</p><div id="diff-list" class="diff-list"></div></section>
+    <section id="report-panel" hidden><div class="pane-heading"><h2>Portable analysis report</h2><button id="export-report" class="primary">Download JSON report ↓</button></div><p class="hint">Includes source, line references, parsed statements, order edges, diagnostics and the loaded comparison.</p><pre id="report-preview"></pre></section>
+    <div id="diagnostics" class="diagnostics" hidden></div>
+    <footer><span>STATIC ANALYSIS</span> Source order does not prove resource readiness, successful boot or real-time behavior. No QNX target validation.</footer>
+  </main>
+  <dialog id="help"><form method="dialog"><button class="close" aria-label="Close syntax and limits">×</button></form><p class="eyebrow">SUPPORTED SUBSET</p><h2>QNX startup syntax, with visible boundaries.</h2><p>Inspect multiline inline <code>[+script]</code> files, persistent and local script attributes, double-quoted tokens, comments, a trailing <code>&amp;</code>, explicit script environment settings and the documented startup modifiers.</p><p><code>waitfor</code> and <code>reopen</code> use a default maximum of 5.0 seconds. <code>+external</code> selects an external utility; it is not treated as an internal wait. A path does not identify which process creates it.</p><p>External scripts, includes, host substitutions, single quotes and shell control syntax are unresolved. This is not a full mkifs validator. Inline braces must be escaped, even inside quoted text. Full scope and sources are in README.md and research.md.</p><p>Examples are original demonstration inputs. No SDK was used and nothing has been run on a QNX target.</p></dialog>
+</body>
+</html>

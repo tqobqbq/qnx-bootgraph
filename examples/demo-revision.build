@@ -1,0 +1,26 @@
+# Original BootGraph demonstration input; not a complete boot image.
+# QNX 8.0 mkifs syntax. Commands are inspected, never executed here.
+[virtual=x86_64,bios] .bootstrap = {
+    startup-x86
+    PATH=/proc/boot procnto-smp-instr
+}
+
+[+script] .startup = {
+    display_msg "BootGraph demo #1"
+    procmgr_symlink /proc/boot/ldqnx-64.so.2 /usr/lib/ldqnx-64.so.2
+    devc-con -n2 &
+    waitfor /dev/con1 1.0
+    reopen /dev/con1
+    slogger2
+    [+session] PATH=/proc/boot ksh &
+}
+
+[+script] .diagnostics = {
+    display_msg "Diagnostics scheduled"
+    display_msg "Review the foreground logger"
+}
+
+# Ordinary inline data is not a startup script.
+/etc/bootgraph-note = {
+    This is an original example for static analysis.
+}
